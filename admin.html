@@ -165,7 +165,8 @@
         }
 
         const adminId = "9a7e5b26-cca2-4723-86a8-bbaa137649f3";
-
+        console.log("ID LOGIN:", data.user.id);
+console.log("ID ADMIN:", adminId);
         if (data.user.id !== adminId) {
          await clientSupabase.auth.signOut();
           pesan.textContent = "Akun ini tidak memiliki akses admin.";
