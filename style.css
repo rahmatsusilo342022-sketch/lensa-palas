@@ -1,0 +1,322 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f3f3;
+  color: #222;
+  line-height: 1.6;
+}
+
+.container {
+  width: 94%;
+  max-width: 1150px;
+  margin: auto;
+}
+
+/* HEADER */
+.header {
+  background: #111;
+  color: white;
+  padding: 24px 0;
+  border-bottom: 5px solid #d71920;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand h1 {
+  font-size: 35px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.brand h1 span,
+footer span {
+  color: #e21b23;
+}
+
+.brand p {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #ddd;
+}
+
+.edition {
+  border: 1px solid #e21b23;
+  padding: 6px 10px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+/* NAVIGASI */
+.navigation {
+  background: #d71920;
+}
+
+.nav-links {
+  display: flex;
+  overflow-x: auto;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  padding: 14px 13px;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.nav-links a:hover {
+  background: #111;
+}
+
+/* BERITA TERKINI */
+.breaking {
+  display: flex;
+  background: white;
+  margin: 20px 0;
+  font-size: 12px;
+  overflow: hidden;
+}
+
+.breaking strong {
+  background: #d71920;
+  color: white;
+  padding: 10px 14px;
+}
+
+.breaking span {
+  padding: 10px;
+}
+
+/* BERITA UTAMA */
+.headline {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  background: white;
+  box-shadow: 0 3px 12px #ddd;
+  margin-bottom: 30px;
+}
+
+.headline-image {
+  min-height: 290px;
+  background: linear-gradient(135deg, #333, #111);
+  display: flex;
+  align-items: end;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.headline-image img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  top: 0;
+  left: 0;
+}
+
+.headline-image span {
+  position: relative;
+  z-index: 2;
+  background: #d71920;
+  color: white;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.headline-content {
+  padding: 28px;
+}
+
+.headline-content small {
+  color: #d71920;
+  font-weight: bold;
+}
+
+.headline-content h2 {
+  font-size: 27px;
+  line-height: 1.3;
+  margin: 12px 0;
+}
+
+.headline-content p {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.read-more {
+  display: inline-block;
+  background: #d71920;
+  color: white;
+  padding: 10px 16px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* PENCARIAN */
+.search-box {
+  display: flex;
+  gap: 8px;
+  margin: 25px 0;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 14px;
+}
+
+.search-box input:focus {
+  border-color: #d71920;
+}
+
+.search-box button {
+  background: #d71920;
+  color: white;
+  border: none;
+  padding: 0 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* BERITA */
+.news-section {
+  margin: 30px 0;
+}
+
+.section-title {
+  border-bottom: 3px solid #d71920;
+  margin-bottom: 20px;
+}
+
+.section-title h2 {
+  display: inline-block;
+  background: #d71920;
+  color: white;
+  padding: 9px 15px;
+  font-size: 16px;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.news-card {
+  background: white;
+  box-shadow: 0 2px 8px #ddd;
+  overflow: hidden;
+}
+
+.news-image {
+  height: 160px;
+  background: #333;
+}
+
+.news-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.news-info {
+  padding: 16px;
+}
+
+.news-info small {
+  color: #d71920;
+  font-weight: bold;
+  font-size: 11px;
+}
+
+.news-info h3 {
+  font-size: 16px;
+  line-height: 1.4;
+  margin: 8px 0;
+}
+
+.news-info p {
+  color: #777;
+  font-size: 13px;
+}
+
+/* TENTANG */
+.about {
+  background: white;
+  padding: 25px;
+  margin: 30px 0;
+  border-left: 5px solid #d71920;
+}
+
+.about h2 {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+/* FOOTER */
+footer {
+  background: #111;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+  margin-top: 40px;
+}
+
+footer h2 {
+  font-size: 26px;
+}
+
+footer p {
+  font-size: 12px;
+  color: #ccc;
+  margin-top: 7px;
+}
+
+/* TAMPILAN HP */
+@media (max-width: 650px) {
+  .brand h1 {
+    font-size: 27px;
+  }
+
+  .edition {
+    font-size: 8px;
+  }
+
+  .headline {
+    grid-template-columns: 1fr;
+  }
+
+  .headline-image {
+    min-height: 190px;
+  }
+
+  .headline-content h2 {
+    font-size: 22px;
+  }
+
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .news-image {
+    height: 190px;
+  }
+}

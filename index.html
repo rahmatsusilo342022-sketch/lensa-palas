@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LENSA PALAS - Portal berita Padang Lawas, Sumatera Utara dan Indonesia.">
+  <title>LENSA PALAS | Portal Berita</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="container brand">
+  <div>
+    <img src="images/logo-lepas.png"
+         alt="Logo LEPAS LENSA PALAS"
+         style="width:80px; max-width:100%; height:auto;"
+
+    <p>MENYAJIKAN INFORMASI, MENGUNGKAP FAKTA</p>
+  </div>
+
+  <div class="edition">MEDIA ONLINE</div>
+</div>
+</header>
+
+<nav class="navigation">
+  <div class="container nav-links">
+    <a href="#">BERANDA</a>
+    <a href="#daerah">DAERAH</a>
+    <a href="#politik">POLITIK</a>
+    <a href="#hukum">HUKUM</a>
+    <a href="#ekonomi">EKONOMI</a>
+    <a href="#nasional">NASIONAL</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <div class="breaking">
+    <strong>TERKINI</strong>
+    <span>Selamat datang di portal berita LENSA PALAS</span>
+  </div>
+
+  <section class="headline">
+    <div class="headline-image">
+      <img src="images/berita-utama.jpg" alt="Berita utama LENSA PALAS">
+      <span>BERITA UTAMA</span>
+    </div>
+
+    <div class="headline-content">
+      <small>LENSA PALAS • REDAKSI</small>
+      <h2>Menyajikan Informasi, Mengungkap Fakta</h2>
+      <p>
+        Portal berita independen yang menyajikan informasi aktual
+        dari Padang Lawas, Tapanuli Selatan, Sumatera Utara dan nasional.
+      </p>
+      <a href="#terbaru" class="read-more">JELAJAHI BERITA</a>
+    </div>
+  </section>
+
+  <!-- KOLOM PENCARIAN -->
+  <div class="search-box">
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Cari berita LENSA PALAS..."
+    >
+    <button onclick="cariBerita()">CARI</button>
+  </div>
+
+  <!-- BERITA TERBARU -->
+  <section id="terbaru" class="news-section">
+
+    <div class="section-title">
+      <h2>BERITA TERBARU</h2>
+    </div>
+
+    <div class="news-grid">
+      <div id="beritaDinamis"></div>
+      <article class="news-card" id="daerah">
+        <div class="news-image">
+          <img src="images/berita-daerah.jpg" alt="Berita daerah">
+        </div>
+        <div class="news-info">
+          <small>DAERAH</small>
+          <h3>Berita Terbaru Kabupaten Padang Lawas</h3>
+          <p>Berita daerah dan informasi masyarakat.</p>
+        </div>
+      </article>
+
+      <article class="news-card" id="politik">
+        <div class="news-image">
+          <img src="images/berita-politik.jpg" alt="Berita politik">
+        </div>
+        <div class="news-info">
+          <small>POLITIK</small>
+          <h3>Perkembangan Politik Sumatera Utara</h3>
+          <p>Informasi politik dan pemerintahan.</p>
+        </div>
+      </article>
+
+      <article class="news-card" id="hukum">
+        <div class="news-image">
+          <img src="images/berita-hukum.jpg" alt="Berita hukum">
+        </div>
+        <div class="news-info">
+          <small>HUKUM</small>
+          <h3>Informasi Hukum dan Pelayanan Publik</h3>
+          <p>Kabar hukum dan penegakan aturan.</p>
+        </div>
+      </article>
+       
+      <article class="news-card" id="ekonomi">
+        <div class="news-info">
+        <small>EKONOMI</small>
+        <h3>Informasi Ekonomi Padang Lawas</h3>
+        <p>Berita perkembangan ekonomi dan masyarakat.</p>
+        </div>
+      </article>
+
+<article class="news-card" id="nasional">
+  <div class="news-info">
+    <small>NASIONAL</small>
+    <h3>Informasi Berita Nasional</h3>
+    <p>Berita terkini dari seluruh Indonesia.</p>
+  </div>
+</article>
+
+    </div>
+  </section>
+
+  <section id="ekonomi" class="about">
+    <h2>LENSA PALAS</h2>
+    <p>
+      LENSA PALAS (LEPAS) hadir sebagai media informasi online
+      yang berkomitmen menyajikan berita aktual, akurat,
+      berimbang dan bertanggung jawab.
+    </p>
+  </section>
+
+  <section id="nasional" class="about">
+    <h2>JANGKAUAN PEMBERITAAN</h2>
+    <p>Padang Lawas, Tapanuli Selatan, Sumatera Utara dan Nasional.</p>
+  </section>
+
+</main>
+<p>
+  <a href="admin.html" style="color:white;">
+    LOGIN ADMIN
+  </a>
+</p>
+<footer>
+  <h2>LENSA <span>PALAS</span></h2>
+  <p>Menyajikan Informasi, Mengungkap Fakta</p>
+  <p>© 2026 LENSA PALAS. Hak cipta dilindungi.</p>
+</footer>
+
+<script src="script.js"></script>
+  
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const tempat = document.getElementById("beritaDinamis");
+
+  const daftar = JSON.parse(
+    localStorage.getItem("beritaLensaPalas") || "[]"
+  );
+
+  if (!tempat) return;
+
+  daftar.forEach(function(item) {
+    const kartu = document.createElement("article");
+    kartu.className = "news-card";
+
+    if (item.foto) {
+      const gambar = document.createElement("img");
+      gambar.src = item.foto;
+      gambar.alt = item.judul;
+      gambar.style.width = "100%";
+      gambar.style.height = "200px";
+      gambar.style.objectFit = "cover";
+      kartu.appendChild(gambar);
+    }
+
+    const info = document.createElement("div");
+    info.className = "news-info";
+
+    const kategori = document.createElement("small");
+    kategori.textContent = item.kategori;
+
+    const judul = document.createElement("h3");
+    judul.textContent = item.judul;
+
+    judul.style.cursor = "pointer";
+
+judul.onclick = function() {
+  const nomor = daftar.indexOf(item);
+  window.location.href = "detail-berita.html?id=" + nomor;
+};
+
+    const penulis = document.createElement("p");
+    penulis.textContent = "Penulis: " + item.penulis;
+
+    const isi = document.createElement("p");
+    isi.textContent = item.isi;
+
+    info.append(kategori, judul, penulis, isi);
+    kartu.appendChild(info);
+    tempat.appendChild(kartu);
+  });
+});
+</script>
+</body>
+</html>
+<script>
+document.querySelectorAll(".nav-links a").forEach(function(menu) {
+  menu.addEventListener("click", function(e) {
+    const tujuan = menu.getAttribute("href");
+
+    if (tujuan === "#") {
+      document.querySelectorAll(".news-card").forEach(function(kartu) {
+        kartu.style.display = "block";
+      });
+      return;
+    }
+
+    const kategori = tujuan.substring(1);
+
+    document.querySelectorAll(".news-card").forEach(function(kartu) {
+      const label = kartu.querySelector("small");
+
+      if (label && label.textContent.toLowerCase() === kategori) {
+        kartu.style.display = "block";
+      } else {
+        kartu.style.display = "none";
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

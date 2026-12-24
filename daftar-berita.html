@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Berita - LENSA PALAS</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      color: #222;
+    }
+
+    header {
+      background: #171717;
+      color: white;
+      padding: 20px;
+      border-bottom: 4px solid #d71920;
+    }
+
+    header h2 {
+      margin: 0;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .berita {
+      background: white;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-left: 4px solid #d71920;
+      border-radius: 5px;
+    }
+
+    .berita h3 {
+      margin-top: 0;
+    }
+
+    .kategori {
+      color: #d71920;
+      font-weight: bold;
+    }
+
+    .tanggal {
+      color: #777;
+      font-size: 13px;
+    }
+
+    .kembali {
+      display: inline-block;
+      background: #d71920;
+      color: white;
+      padding: 12px 18px;
+      text-decoration: none;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h2>LENSA PALAS</h2>
+    <p>DAFTAR BERITA</p>
+  </header>
+
+  <div class="container">
+
+    <a href="dashboard.html" class="kembali">
+      KEMBALI KE DASHBOARD
+    </a>
+
+    <div id="daftarBerita"></div>
+
+  </div>
+
+  <script>
+    function tampilkanBerita() {
+      const tempat = document.getElementById("daftarBerita");
+
+      const daftar = JSON.parse(
+        localStorage.getItem("beritaLensaPalas") || "[]"
+      );
+
+      if (daftar.length === 0) {
+        tempat.textContent = "Belum ada berita yang disimpan.";
+        return;
+      }
+
+      daftar.forEach(function(item) {
+        const kartu = document.createElement("div");
+        kartu.className = "berita";
+
+        if (item.foto) {
+  const foto = document.createElement("img");
+  foto.src = item.foto;
+  foto.style.width = "100%";
+  foto.style.maxHeight = "250px";
+  foto.style.objectFit = "cover";
+  foto.style.marginBottom = "10px";
+  kartu.appendChild(foto);
+}
+        
+        const judul = document.createElement("h3");
+        judul.textContent = item.judul;
+
+        const kategori = document.createElement("p");
+        kategori.className = "kategori";
+        kategori.textContent = item.kategori;
+
+        const penulis = document.createElement("p");
+        penulis.textContent = "Penulis: " + item.penulis;
+
+        const isi = document.createElement("p");
+        isi.textContent = item.isi;
+
+        const tanggal = document.createElement("p");
+        tanggal.className = "tanggal";
+        tanggal.textContent = item.tanggal;
+
+        const tombolEdit = document.createElement("button");
+tombolEdit.textContent = "EDIT BERITA";
+tombolEdit.style.background = "#222";
+tombolEdit.style.color = "white";
+tombolEdit.style.border = "none";
+tombolEdit.style.padding = "10px";
+tombolEdit.style.marginTop = "10px";
+
+tombolEdit.onclick = function() {
+  localStorage.setItem(
+    "beritaEditIndex",
+    daftar.indexOf(item)
+  );
+
+  window.location.href = "edit-berita.html";
+};
+const tombolHapus = document.createElement("button");
+tombolHapus.textContent = "HAPUS BERITA";
+tombolHapus.style.background = "#d71920";
+tombolHapus.style.color = "white";
+tombolHapus.style.border = "none";
+tombolHapus.style.padding = "10px";
+tombolHapus.style.marginTop = "10px";
+
+tombolHapus.onclick = function() {
+  if (confirm("Yakin ingin menghapus berita ini?")) {
+    hapusBerita(daftar.indexOf(item));
+  }
+};
+
+kartu.append(
+  judul,
+  kategori,
+  penulis,
+  isi,
+  tanggal,
+  tombolEdit,
+  tombolHapus
+);
+
+tempat.appendChild(kartu);
+
+      });
+    }
+
+    tampilkanBerita();
+    function hapusBerita(index) {
+  let daftar = JSON.parse(
+    localStorage.getItem("beritaLensaPalas") || "[]"
+  );
+
+  daftar.splice(index, 1);
+
+  localStorage.setItem(
+    "beritaLensaPalas",
+    JSON.stringify(daftar)
+  );
+
+  alert("Berita berhasil dihapus!");
+
+  location.reload();
+}
+  </script>
+
+</body>
+</html>
