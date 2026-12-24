@@ -101,14 +101,18 @@ header h1 span { color: #d71920; }
 <script src="supabase.js"></script>
 
 <script>
+
 (async function() {
-  const { data } = await supabase.auth.getUser();
+  const { data, error } =
+    await clientSupabase.auth.getUser();
+
   const adminId = "9a7e5b26-cca2-4723-86a8-bbaa137649f3";
 
-  if (!data.user || data.user.id !== adminId) {
+  if (error || !data.user || data.user.id !== adminId) {
     window.location.href = "admin.html";
   }
 })();
+
 </script>
 </body>
 
