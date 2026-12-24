@@ -122,8 +122,32 @@
   </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script>
+
+<script>
+document.getElementById("formLogin").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  const pesan = document.getElementById("pesanLogin");
+
+  pesan.textContent = "Sedang memeriksa akun...";
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    pesan.textContent = "Login gagal. Periksa email dan password.";
+    return;
+  }
+
+  window.location.href = "dashboard.html";
+});
+</script>
 </body>
+
 
 </body>
 </html>
