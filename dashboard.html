@@ -5,50 +5,40 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dashboard Admin | LENSA PALAS</title>
-
 <style>
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
-
 body {
   font-family: Arial, sans-serif;
   background: #f2f2f2;
   color: #222;
 }
-
 header {
   background: #111;
   color: white;
   padding: 22px;
   border-bottom: 5px solid #d71920;
 }
-
-header h1 span {
-  color: #d71920;
-}
-
+header h1 span { color: #d71920; }
 .container {
   width: 92%;
   max-width: 1000px;
   margin: 25px auto;
 }
-
 .welcome {
   background: white;
   padding: 22px;
   border-left: 5px solid #d71920;
   margin-bottom: 20px;
 }
-
 .menu {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 15px;
 }
-
 .menu a {
   display: block;
   background: white;
@@ -58,18 +48,15 @@ header h1 span {
   box-shadow: 0 2px 8px #ddd;
   border-bottom: 3px solid #d71920;
 }
-
 .menu strong {
   display: block;
   font-size: 17px;
   margin-bottom: 8px;
 }
-
 .menu p {
   color: #777;
   font-size: 13px;
 }
-
 .logout {
   display: inline-block;
   background: #d71920;
@@ -78,59 +65,36 @@ header h1 span {
   margin-top: 25px;
   text-decoration: none;
 }
-
 @media(max-width: 500px) {
-  .menu {
-    grid-template-columns: 1fr;
-  }
+  .menu { grid-template-columns: 1fr; }
 }
 </style>
 </head>
-
 <body>
-
 <header>
   <h1>LENSA <span>PALAS</span></h1>
   <p>PANEL ADMINISTRATOR REDAKSI</p>
 </header>
-
 <main class="container">
-
   <section class="welcome">
     <h2>Dashboard Redaksi</h2>
     <p>Selamat datang di panel pengelolaan berita LENSA PALAS.</p>
   </section>
-
   <section class="menu">
-
     <a href="tulis-berita.html">
       <strong>+ Tulis Berita</strong>
-      <a href="daftar-berita.html">
-  DAFTAR BERITA
-</a>
       <p>Membuat dan menerbitkan berita baru.</p>
     </a>
-
-    <a href="#">
+    <a href="daftar-berita.html">
       <strong>Daftar Berita</strong>
       <p>Melihat dan mengelola berita.</p>
     </a>
-
-    <a href="#">
-      <strong>Kategori</strong>
-      <p>Mengelola kategori pemberitaan.</p>
-    </a>
-
     <a href="index.html">
       <strong>Lihat Website</strong>
       <p>Membuka halaman utama LENSA PALAS.</p>
     </a>
-
   </section>
-
-  <a href="admin.html" class="logout">KEMBALI KE LOGIN</a>
-
+  <a href="index.html" class="logout">KEMBALI KE BERANDA</a>
 </main>
-
 </body>
 </html>
