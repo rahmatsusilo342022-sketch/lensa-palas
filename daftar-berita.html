@@ -2,190 +2,215 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Daftar Berita - LENSA PALAS</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar Berita | LENSA PALAS</title>
 
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f2f2f2;
-      color: #222;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    header {
-      background: #171717;
-      color: white;
-      padding: 20px;
-      border-bottom: 4px solid #d71920;
-    }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+  color: #222;
+}
 
-    header h2 {
-      margin: 0;
-    }
+header {
+  background: #171717;
+  color: white;
+  padding: 20px;
+  border-bottom: 4px solid #d71920;
+}
 
-    .container {
-      padding: 20px;
-    }
+.container {
+  padding: 20px;
+  max-width: 850px;
+  margin: auto;
+}
 
-    .berita {
-      background: white;
-      padding: 15px;
-      margin-bottom: 15px;
-      border-left: 4px solid #d71920;
-      border-radius: 5px;
-    }
+.kembali {
+  display: inline-block;
+  background: #d71920;
+  color: white;
+  padding: 12px 18px;
+  text-decoration: none;
+  margin-bottom: 20px;
+}
 
-    .berita h3 {
-      margin-top: 0;
-    }
+.berita {
+  background: white;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-left: 4px solid #d71920;
+  border-radius: 5px;
+}
 
-    .kategori {
-      color: #d71920;
-      font-weight: bold;
-    }
+.berita img {
+  width: 100%;
+  max-height: 250px;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
 
-    .tanggal {
-      color: #777;
-      font-size: 13px;
-    }
+.kategori {
+  color: #d71920;
+  font-weight: bold;
+}
 
-    .kembali {
-      display: inline-block;
-      background: #d71920;
-      color: white;
-      padding: 12px 18px;
-      text-decoration: none;
-      margin-bottom: 20px;
-    }
-  </style>
+.tanggal {
+  color: #777;
+  font-size: 13px;
+}
+
+button {
+  padding: 10px;
+  border: none;
+  color: white;
+  margin: 8px 5px 0 0;
+}
+
+.edit {
+  background: #222;
+}
+
+.hapus {
+  background: #d71920;
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <h2>LENSA PALAS</h2>
-    <p>DAFTAR BERITA</p>
-  </header>
+<header>
+  <h2>LENSA PALAS</h2>
+  <p>DAFTAR BERITA</p>
+</header>
 
-  <div class="container">
+<div class="container">
 
-    <a href="dashboard.html" class="kembali">
-      KEMBALI KE DASHBOARD
-    </a>
+<a href="dashboard.html" class="kembali">
+KEMBALI KE DASHBOARD
+</a>
 
-    <div id="daftarBerita"></div>
+<div id="daftarBerita">Memuat berita...</div>
 
-  </div>
+</div>
 
-  <script>
-    function tampilkanBerita() {
-      const tempat = document.getElementById("daftarBerita");
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 
-      const daftar = JSON.parse(
-        localStorage.getItem("beritaLensaPalas") || "[]"
-      );
+<script>
+const adminId = "9a7e5b26-cca2-4723-86a8-bbaa137649f3";
 
-      if (daftar.length === 0) {
-        tempat.textContent = "Belum ada berita yang disimpan.";
-        return;
-      }
+async function tampilkanBerita() {
+  const tempat = document.getElementById("daftarBerita");
 
-      daftar.forEach(function(item) {
-        const kartu = document.createElement("div");
-        kartu.className = "berita";
+  try {
+    const { data: userData, error: userError } =
+      await clientSupabase.auth.getUser();
 
-        if (item.foto) {
-  const foto = document.createElement("img");
-  foto.src = item.foto;
-  foto.style.width = "100%";
-  foto.style.maxHeight = "250px";
-  foto.style.objectFit = "cover";
-  foto.style.marginBottom = "10px";
-  kartu.appendChild(foto);
-}
-        
-        const judul = document.createElement("h3");
-        judul.textContent = item.judul;
-
-        const kategori = document.createElement("p");
-        kategori.className = "kategori";
-        kategori.textContent = item.kategori;
-
-        const penulis = document.createElement("p");
-        penulis.textContent = "Penulis: " + item.penulis;
-
-        const isi = document.createElement("p");
-        isi.textContent = item.isi;
-
-        const tanggal = document.createElement("p");
-        tanggal.className = "tanggal";
-        tanggal.textContent = item.tanggal;
-
-        const tombolEdit = document.createElement("button");
-tombolEdit.textContent = "EDIT BERITA";
-tombolEdit.style.background = "#222";
-tombolEdit.style.color = "white";
-tombolEdit.style.border = "none";
-tombolEdit.style.padding = "10px";
-tombolEdit.style.marginTop = "10px";
-
-tombolEdit.onclick = function() {
-  localStorage.setItem(
-    "beritaEditIndex",
-    daftar.indexOf(item)
-  );
-
-  window.location.href = "edit-berita.html";
-};
-const tombolHapus = document.createElement("button");
-tombolHapus.textContent = "HAPUS BERITA";
-tombolHapus.style.background = "#d71920";
-tombolHapus.style.color = "white";
-tombolHapus.style.border = "none";
-tombolHapus.style.padding = "10px";
-tombolHapus.style.marginTop = "10px";
-
-tombolHapus.onclick = function() {
-  if (confirm("Yakin ingin menghapus berita ini?")) {
-    hapusBerita(daftar.indexOf(item));
-  }
-};
-
-kartu.append(
-  judul,
-  kategori,
-  penulis,
-  isi,
-  tanggal,
-  tombolEdit,
-  tombolHapus
-);
-
-tempat.appendChild(kartu);
-
-      });
+    if (userError || !userData.user ||
+        userData.user.id !== adminId) {
+      window.location.href = "admin.html";
+      return;
     }
 
-    tampilkanBerita();
-    function hapusBerita(index) {
-  let daftar = JSON.parse(
-    localStorage.getItem("beritaLensaPalas") || "[]"
-  );
+    const { data, error } = await clientSupabase
+      .from("berita")
+      .select("*")
+      .order("tanggal", { ascending: false });
 
-  daftar.splice(index, 1);
+    if (error) throw error;
 
-  localStorage.setItem(
-    "beritaLensaPalas",
-    JSON.stringify(daftar)
-  );
+    tempat.innerHTML = "";
 
-  alert("Berita berhasil dihapus!");
+    if (!data || data.length === 0) {
+      tempat.textContent = "Belum ada berita yang diterbitkan.";
+      return;
+    }
 
-  location.reload();
+    data.forEach(function(item) {
+      const kartu = document.createElement("div");
+      kartu.className = "berita";
+
+      if (item.foto_url) {
+        const foto = document.createElement("img");
+        foto.src = item.foto_url;
+        kartu.appendChild(foto);
+      }
+
+      const judul = document.createElement("h3");
+      judul.textContent = item.judul;
+
+      const kategori = document.createElement("p");
+      kategori.className = "kategori";
+      kategori.textContent = item.kategori;
+
+      const penulis = document.createElement("p");
+      penulis.textContent = "Penulis: " + item.penulis;
+
+      const tanggal = document.createElement("p");
+      tanggal.className = "tanggal";
+      tanggal.textContent = new Date(item.tanggal)
+        .toLocaleString("id-ID");
+
+      const tombolEdit = document.createElement("button");
+      tombolEdit.className = "edit";
+      tombolEdit.textContent = "EDIT BERITA";
+
+      tombolEdit.onclick = function() {
+        window.location.href =
+          "edit-berita.html?id=" + item.id;
+      };
+
+      const tombolHapus = document.createElement("button");
+      tombolHapus.className = "hapus";
+      tombolHapus.textContent = "HAPUS BERITA";
+
+      tombolHapus.onclick = async function() {
+        if (!confirm("Yakin ingin menghapus berita ini?")) {
+          return;
+        }
+
+        tombolHapus.disabled = true;
+
+        const { error } = await clientSupabase
+          .from("berita")
+          .delete()
+          .eq("id", item.id);
+
+        if (error) {
+          alert("Gagal menghapus: " + error.message);
+          tombolHapus.disabled = false;
+          return;
+        }
+
+        alert("Berita berhasil dihapus.");
+        tampilkanBerita();
+      };
+
+      kartu.append(
+        judul,
+        kategori,
+        penulis,
+        tanggal,
+        tombolEdit,
+        tombolHapus
+      );
+
+      tempat.appendChild(kartu);
+    });
+
+  } catch (error) {
+    tempat.textContent = "Gagal memuat berita: " + error.message;
+  }
 }
-  </script>
+
+tampilkanBerita();
+</script>
 
 </body>
 </html>
