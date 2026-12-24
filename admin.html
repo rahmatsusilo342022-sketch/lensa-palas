@@ -179,7 +179,9 @@
 } catch (error) {
   pesan.textContent = "Error: " + error.message;
   console.error(error);
-}
+    } finally {
+  tombol.disabled = false;
+      }
     });
   </script>
 
