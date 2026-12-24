@@ -131,15 +131,32 @@ async function tampilkanBerita() {
       kartu.className = "news-card";
       kartu.dataset.kategori = item.kategori.toLowerCase();
 
-      if (item.foto_url) {
-        const gambar = document.createElement("img");
-        gambar.src = item.foto_url;
-        gambar.alt = item.judul;
-        gambar.style.width = "100%";
-        gambar.style.height = "200px";
-        gambar.style.objectFit = "cover";
-        kartu.appendChild(gambar);
-      }
+      
+if (item.foto_url) {
+  const gambar = document.createElement("img");
+
+  gambar.alt = item.judul;
+  gambar.className = "foto-berita";
+  gambar.style.display = "block";
+  gambar.style.width = "100%";
+  gambar.style.height = "220px";
+  gambar.style.objectFit = "cover";
+
+  gambar.onload = function() {
+    gambar.style.display = "block";
+  };
+
+  gambar.onerror = function() {
+    gambar.alt = "Foto berita gagal dimuat";
+    gambar.style.display = "none";
+    console.log("Gagal memuat foto:", item.foto_url);
+  };
+
+  gambar.src = item.foto_url;
+
+  kartu.appendChild(gambar);
+}
+
 
       const info = document.createElement("div");
       info.className = "news-info";
