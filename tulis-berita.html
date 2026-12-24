@@ -73,6 +73,10 @@ button {
   font-size: 15px;
 }
 
+button:disabled {
+  opacity: 0.6;
+}
+
 .back {
   display: block;
   margin-top: 20px;
@@ -93,38 +97,67 @@ button {
 
   <h2>TULIS BERITA BARU</h2>
 
- <form>
+  <form>
 
-  <label>Judul Berita</label>
-  <input type="text" id="judul" placeholder="Masukkan judul berita">
+    <label>Judul Berita</label>
+    <input type="text" id="judul"
+      placeholder="Masukkan judul berita" required>
 
-  <label>Kategori Berita</label>
-  <select id="kategori">
-    <option>Daerah</option>
-    <option>Politik</option>
-    <option>Hukum</option>
-    <option>Ekonomi</option>
-    <option>Nasional</option>
-  </select>
+    <label>Kategori Berita</label>
+    <select id="kategori">
+      <option>Daerah</option>
+      <option>Politik</option>
+      <option>Hukum</option>
+      <option>Ekonomi</option>
+      <option>Nasional</option>
+    </select>
 
-  <label>Penulis</label>
-  <input type="text" id="penulis" placeholder="Nama wartawan atau redaksi">
+    <label>Penulis</label>
+    <input type="text" id="penulis"
+      placeholder="Nama wartawan atau redaksi" required>
 
-  <label>Foto Berita</label>
-  <input type="file" id="foto" accept="image/*">
+    <label>Foto Berita</label>
+    <input type="file" id="foto" accept="image/*" required>
 
-  <label>Isi Berita</label>
-  <textarea id="isi" placeholder="Tuliskan isi berita di sini..."></textarea>
+    <label>Isi Berita</label>
+    <textarea id="isi"
+      placeholder="Tuliskan isi berita di sini..."
+      required></textarea>
 
-  <button type="button" onclick="terbitkanBerita()">
-    TERBITKAN BERITA
-  </button>
+    <button type="button" onclick="terbitkanBerita()">
+      TERBITKAN BERITA
+    </button>
 
-</form>
+  </form>
 
-  <a href="dashboard.html" class="back">← Kembali ke Dashboard</a>
+  <a href="dashboard.html" class="back">
+    ← Kembali ke Dashboard
+  </a>
 
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 <script src="berita.js"></script>
+
+<script>
+(async function() {
+  try {
+    const { data, error } =
+      await clientSupabase.auth.getUser();
+
+    const adminId =
+      "9a7e5b26-cca2-4723-86a8-bbaa137649f3";
+
+    if (error || !data.user || data.user.id !== adminId) {
+      window.location.href = "admin.html";
+    }
+  } catch (error) {
+    alert("Tidak dapat memeriksa akun admin.");
+    window.location.href = "admin.html";
+  }
+})();
+</script>
+
 </body>
 </html>
