@@ -11,8 +11,21 @@ async function terbitkanBerita() {
     return;
   }
 
-  if (!fileFoto || !fileFoto.type.startsWith("image/")) {
-    alert("Silakan pilih file foto yang benar!");
+  if (!fileFoto) {
+    alert("Silakan pilih foto berita!");
+    return;
+  }
+
+  const format = {
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "image/webp": "webp"
+  };
+
+  const ekstensi = format[fileFoto.type];
+
+  if (!ekstensi) {
+    alert("Format foto harus JPG, PNG, atau WebP. Foto HEIC harus dikonversi dahulu.");
     return;
   }
 
@@ -33,13 +46,16 @@ async function terbitkanBerita() {
       throw new Error("Akun ini tidak memiliki izin admin.");
     }
 
-    const namaAman = fileFoto.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-    const namaFile = Date.now() + "-" + namaAman;
+    const namaFile = Date.now() + "." + ekstensi;
 
     const { error: uploadError } =
       await clientSupabase.storage
         .from("foto-berita")
-        .upload(namaFile, fileFoto);
+        .upload(namaFile, fileFoto, {
+          contentType: fileFoto.type,
+          cacheControl: "3600",
+          upsert: false
+        });
 
     if (uploadError) throw uploadError;
 
@@ -47,6 +63,10 @@ async function terbitkanBerita() {
       clientSupabase.storage
         .from("foto-berita")
         .getPublicUrl(namaFile);
+
+    if (!fotoData || !fotoData.publicUrl) {
+      throw new Error("Alamat foto gagal dibuat.");
+    }
 
     const { error: beritaError } =
       await clientSupabase
