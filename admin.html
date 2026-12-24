@@ -123,6 +123,10 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
 <script>
 document.getElementById("formLogin").addEventListener("submit", async function(e) {
   e.preventDefault();
@@ -133,21 +137,23 @@ document.getElementById("formLogin").addEventListener("submit", async function(e
 
   pesan.textContent = "Sedang memeriksa akun...";
 
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email: email,
-    password: password
-  });
+  try {
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
 
-  if (error) {
-    pesan.textContent = "Login gagal. Periksa email dan password.";
-    return;
+    if (error) {
+      pesan.textContent = "Login gagal. Periksa email dan password.";
+      return;
+    }
+
+    window.location.href = "dashboard.html";
+  } catch (error) {
+    pesan.textContent = "Koneksi bermasalah. Coba lagi.";
   }
-
-  window.location.href = "dashboard.html";
 });
 </script>
 </body>
-
-
-</body>
 </html>
+
