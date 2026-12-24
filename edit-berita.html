@@ -2,55 +2,69 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Edit Berita - LENSA PALAS</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Berita | LENSA PALAS</title>
 
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f2f2f2;
-      margin: 0;
-      color: #222;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    header {
-      background: #171717;
-      color: white;
-      padding: 20px;
-      border-bottom: 4px solid #d71920;
-    }
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+  margin: 0;
+  color: #222;
+}
 
-    .container {
-      padding: 20px;
-    }
+header {
+  background: #171717;
+  color: white;
+  padding: 20px;
+  border-bottom: 4px solid #d71920;
+}
 
-    input, select, textarea {
-      width: 100%;
-      padding: 12px;
-      margin: 8px 0 18px;
-      box-sizing: border-box;
-    }
+.container {
+  width: 92%;
+  max-width: 750px;
+  margin: 25px auto;
+  background: white;
+  padding: 22px;
+}
 
-    textarea {
-      min-height: 180px;
-    }
+label {
+  display: block;
+  font-weight: bold;
+  margin: 15px 0 7px;
+}
 
-    button {
-      background: #d71920;
-      color: white;
-      padding: 13px;
-      border: none;
-      width: 100%;
-      font-weight: bold;
-    }
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+}
 
-    .kembali {
-      display: inline-block;
-      margin-bottom: 20px;
-      color: #d71920;
-    }
-  </style>
+textarea {
+  min-height: 180px;
+}
+
+button {
+  background: #d71920;
+  color: white;
+  padding: 13px;
+  border: none;
+  width: 100%;
+  font-weight: bold;
+}
+
+.kembali {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #d71920;
+}
+</style>
 </head>
 
 <body>
@@ -62,88 +76,122 @@
 
 <div class="container">
 
-  <a class="kembali" href="daftar-berita.html">
-    KEMBALI KE DAFTAR BERITA
-  </a>
+<a class="kembali" href="daftar-berita.html">
+KEMBALI KE DAFTAR BERITA
+</a>
 
-  <label>Judul Berita</label>
-  <input type="text" id="judul">
+<label>Judul Berita</label>
+<input type="text" id="judul">
 
-  <label>Kategori</label>
-  <select id="kategori">
-    <option>Daerah</option>
-    <option>Politik</option>
-    <option>Hukum</option>
-    <option>Ekonomi</option>
-    <option>Nasional</option>
-  </select>
+<label>Kategori</label>
+<select id="kategori">
+  <option>Daerah</option>
+  <option>Politik</option>
+  <option>Hukum</option>
+  <option>Ekonomi</option>
+  <option>Nasional</option>
+</select>
 
-  <label>Penulis</label>
-  <input type="text" id="penulis">
+<label>Penulis</label>
+<input type="text" id="penulis">
 
-  <label>Isi Berita</label>
-  <textarea id="isi"></textarea>
+<label>Isi Berita</label>
+<textarea id="isi"></textarea>
 
-  <button onclick="simpanEdit()">
-    SIMPAN PERUBAHAN
-  </button>
+<button id="tombolSimpan" onclick="simpanEdit()">
+SIMPAN PERUBAHAN
+</button>
 
 </div>
 
-<script>
-  let daftar = JSON.parse(
-    localStorage.getItem("beritaLensaPalas") || "[]"
-  );
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 
-  let index = Number(
-    localStorage.getItem("beritaEditIndex")
-  );
-  alert(
-  "Nomor berita: " + index +
-  " | Jumlah berita: " + daftar.length
-);
-  if (
-    localStorage.getItem("beritaEditIndex") === null ||
-    !Number.isInteger(index) ||
-    index < 0 ||
-    index >= daftar.length
-  ) {
-    alert("Berita tidak ditemukan!");
-    window.location.href = "daftar-berita.html";
-  } else {
-    document.getElementById("judul").value = daftar[index].judul;
-    document.getElementById("kategori").value = daftar[index].kategori;
-    document.getElementById("penulis").value = daftar[index].penulis;
-    document.getElementById("isi").value = daftar[index].isi;
+<script>
+const adminId = "9a7e5b26-cca2-4723-86a8-bbaa137649f3";
+
+const parameter = new URLSearchParams(window.location.search);
+const beritaId = parameter.get("id");
+
+async function periksaAdmin() {
+  const { data, error } = await clientSupabase.auth.getUser();
+
+  if (error || !data.user || data.user.id !== adminId) {
+    window.location.href = "admin.html";
+    return false;
   }
 
-  function simpanEdit() {
-    const judul = document.getElementById("judul").value.trim();
-    const kategori = document.getElementById("kategori").value;
-    const penulis = document.getElementById("penulis").value.trim();
-    const isi = document.getElementById("isi").value.trim();
+  return true;
+}
 
-    if (!judul || !penulis || !isi) {
-      alert("Semua kolom wajib diisi!");
-      return;
-    }
+async function muatBerita() {
+  if (!beritaId) {
+    alert("ID berita tidak ditemukan.");
+    window.location.href = "daftar-berita.html";
+    return;
+  }
 
-    daftar[index].judul = judul;
-    daftar[index].kategori = kategori;
-    daftar[index].penulis = penulis;
-    daftar[index].isi = isi;
+  try {
+    if (!await periksaAdmin()) return;
 
-    localStorage.setItem(
-      "beritaLensaPalas",
-      JSON.stringify(daftar)
-    );
+    const { data, error } = await clientSupabase
+      .from("berita")
+      .select("*")
+      .eq("id", beritaId)
+      .single();
 
-    localStorage.removeItem("beritaEditIndex");
+    if (error) throw error;
+
+    document.getElementById("judul").value = data.judul;
+    document.getElementById("kategori").value = data.kategori;
+    document.getElementById("penulis").value = data.penulis;
+    document.getElementById("isi").value = data.isi;
+
+  } catch (error) {
+    alert("Gagal memuat berita: " + error.message);
+  }
+}
+
+async function simpanEdit() {
+  const judul = document.getElementById("judul").value.trim();
+  const kategori = document.getElementById("kategori").value;
+  const penulis = document.getElementById("penulis").value.trim();
+  const isi = document.getElementById("isi").value.trim();
+
+  if (!judul || !penulis || !isi) {
+    alert("Semua kolom wajib diisi!");
+    return;
+  }
+
+  const tombol = document.getElementById("tombolSimpan");
+  tombol.disabled = true;
+
+  try {
+    if (!await periksaAdmin()) return;
+
+    const { error } = await clientSupabase
+      .from("berita")
+      .update({
+        judul: judul,
+        kategori: kategori,
+        penulis: penulis,
+        isi: isi
+      })
+      .eq("id", beritaId);
+
+    if (error) throw error;
 
     alert("Berita berhasil diperbarui!");
-
     window.location.href = "daftar-berita.html";
+
+  } catch (error) {
+    alert("Gagal memperbarui berita: " + error.message);
+  } finally {
+    tombol.disabled = false;
   }
+}
+
+muatBerita();
 </script>
 
 </body>
