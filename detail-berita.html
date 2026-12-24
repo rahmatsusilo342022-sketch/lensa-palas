@@ -27,6 +27,7 @@
       margin: auto;
       padding: 20px;
       background: white;
+      min-height: 400px;
     }
 
     .kategori {
@@ -53,6 +54,16 @@
       text-decoration: none;
       font-weight: bold;
     }
+
+    .bagikan {
+      background: #25D366;
+      color: white;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 5px;
+      margin-top: 20px;
+      cursor: pointer;
+    }
   </style>
 </head>
 
@@ -63,43 +74,42 @@
   <p>Menyajikan Informasi, Mengungkap Fakta</p>
 </header>
 
-<a href="index.html" class="kembali">← KEMBALI KE BERANDA</a>
+<a href="index.html" class="kembali">
+  ← KEMBALI KE BERANDA
+</a>
 
 <div class="container" id="detailBerita">
   Memuat berita...
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
 <script>
-  const parameter = new URLSearchParams(window.location.search);
-  const index = Number(parameter.get("id"));
-
-  const daftar = JSON.parse(
-    localStorage.getItem("beritaLensaPalas") || "[]"
-  );
-
+async function tampilkanBerita() {
   const tempat = document.getElementById("detailBerita");
+  const parameter = new URLSearchParams(window.location.search);
+  const beritaId = parameter.get("id");
 
-  if (
-    parameter.get("id") === null ||
-    !Number.isInteger(index) ||
-    index < 0 ||
-    index >= daftar.length
-  ) {
+  if (!beritaId) {
     tempat.textContent = "Berita tidak ditemukan.";
-  } else {
-    const item = daftar[index];
-    // Menghitung jumlah pembaca berita
-item.dibaca = (item.dibaca || 0) + 1;
+    return;
+  }
 
-daftar[index] = item;
+  try {
+    const { data: item, error } = await clientSupabase
+      .from("berita")
+      .select("*")
+      .eq("id", beritaId)
+      .eq("diterbitkan", true)
+      .single();
 
-localStorage.setItem(
-  "beritaLensaPalas",
-  JSON.stringify(daftar)
-);
+    if (error || !item) {
+      tempat.textContent = "Berita tidak ditemukan.";
+      return;
+    }
 
-const pembaca = document.createElement("p");
-pembaca.textContent = "👁 " + item.dibaca + " kali dibaca";
+    tempat.innerHTML = "";
 
     const kategori = document.createElement("p");
     kategori.className = "kategori";
@@ -109,15 +119,27 @@ pembaca.textContent = "👁 " + item.dibaca + " kali dibaca";
     judul.textContent = item.judul;
 
     const penulis = document.createElement("p");
-    penulis.textContent = "Penulis: " + item.penulis +
-      " | " + item.tanggal;
+    const tanggal = item.tanggal
+      ? new Date(item.tanggal).toLocaleDateString("id-ID", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        })
+      : "";
 
-    tempat.append(kategori, judul, penulis, pembaca);
-    if (item.foto) {
+    penulis.textContent = "Penulis: " + item.penulis +
+      " | " + tanggal;
+
+    tempat.append(kategori, judul, penulis);
+
+    if (item.foto_url) {
       const foto = document.createElement("img");
-      foto.src = item.foto;
+      foto.src = item.foto_url;
       foto.className = "foto";
       foto.alt = item.judul;
+      foto.onerror = function() {
+        foto.style.display = "none";
+      };
       tempat.appendChild(foto);
     }
 
@@ -126,27 +148,28 @@ pembaca.textContent = "👁 " + item.dibaca + " kali dibaca";
     isi.textContent = item.isi;
 
     tempat.appendChild(isi);
+
     const tombolBagikan = document.createElement("button");
+    tombolBagikan.className = "bagikan";
+    tombolBagikan.textContent = "BAGIKAN KE WHATSAPP";
 
-tombolBagikan.textContent = "BAGIKAN KE WHATSAPP";
+    tombolBagikan.onclick = function() {
+      const pesan = item.judul + " - " + window.location.href;
 
-tombolBagikan.style.background = "#25D366";
-tombolBagikan.style.color = "white";
-tombolBagikan.style.padding = "12px";
-tombolBagikan.style.border = "none";
-tombolBagikan.style.marginTop = "20px";
+      window.open(
+        "https://wa.me/?text=" + encodeURIComponent(pesan),
+        "_blank"
+      );
+    };
 
-tombolBagikan.onclick = function() {
-  const pesan = item.judul + " - " + window.location.href;
+    tempat.appendChild(tombolBagikan);
 
-  window.open(
-    "https://wa.me/?text=" + encodeURIComponent(pesan),
-    "_blank"
-  );
-};
-
-tempat.appendChild(tombolBagikan);
+  } catch (error) {
+    tempat.textContent = "Terjadi kesalahan saat memuat berita.";
   }
+}
+
+tampilkanBerita();
 </script>
 
 </body>
