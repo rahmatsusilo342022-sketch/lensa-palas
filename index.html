@@ -2,36 +2,35 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="LENSA PALAS - Portal berita Padang Lawas, Sumatera Utara dan Indonesia.">
-  <title>LENSA PALAS | Portal Berita</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="LENSA PALAS - Portal berita Padang Lawas, Sumatera Utara dan Indonesia.">
+<title>LENSA PALAS | Portal Berita</title>
+<link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <header class="header">
   <div class="container brand">
-  <div>
-    <img src="images/logo-lepas.png"
-         alt="Logo LEPAS LENSA PALAS"
-         style="width:80px; max-width:100%; height:auto;"
-
-    <p>MENYAJIKAN INFORMASI, MENGUNGKAP FAKTA</p>
+    <div>
+      <img src="images/logo-lepas.png"
+           alt="Logo LENSA PALAS"
+           style="width:80px; height:auto;">
+      <p>MENYAJIKAN INFORMASI, MENGUNGKAP FAKTA</p>
+    </div>
+    <div class="edition">MEDIA ONLINE</div>
   </div>
-
-  <div class="edition">MEDIA ONLINE</div>
-</div>
 </header>
 
 <nav class="navigation">
   <div class="container nav-links">
-    <a href="#">BERANDA</a>
-    <a href="#daerah">DAERAH</a>
-    <a href="#politik">POLITIK</a>
-    <a href="#hukum">HUKUM</a>
-    <a href="#ekonomi">EKONOMI</a>
-    <a href="#nasional">NASIONAL</a>
+    <a href="#" data-kategori="semua">BERANDA</a>
+    <a href="#" data-kategori="daerah">DAERAH</a>
+    <a href="#" data-kategori="politik">POLITIK</a>
+    <a href="#" data-kategori="hukum">HUKUM</a>
+    <a href="#" data-kategori="ekonomi">EKONOMI</a>
+    <a href="#" data-kategori="nasional">NASIONAL</a>
   </div>
 </nav>
 
@@ -59,78 +58,23 @@
     </div>
   </section>
 
-  <!-- KOLOM PENCARIAN -->
   <div class="search-box">
-    <input
-      type="text"
-      id="searchInput"
-      placeholder="Cari berita LENSA PALAS..."
-    >
+    <input type="text" id="searchInput"
+      placeholder="Cari berita LENSA PALAS...">
     <button onclick="cariBerita()">CARI</button>
   </div>
 
-  <!-- BERITA TERBARU -->
   <section id="terbaru" class="news-section">
-
     <div class="section-title">
       <h2>BERITA TERBARU</h2>
     </div>
 
-    <div class="news-grid">
-      <div id="beritaDinamis"></div>
-      <article class="news-card" id="daerah">
-        <div class="news-image">
-          <img src="images/berita-daerah.jpg" alt="Berita daerah">
-        </div>
-        <div class="news-info">
-          <small>DAERAH</small>
-          <h3>Berita Terbaru Kabupaten Padang Lawas</h3>
-          <p>Berita daerah dan informasi masyarakat.</p>
-        </div>
-      </article>
-
-      <article class="news-card" id="politik">
-        <div class="news-image">
-          <img src="images/berita-politik.jpg" alt="Berita politik">
-        </div>
-        <div class="news-info">
-          <small>POLITIK</small>
-          <h3>Perkembangan Politik Sumatera Utara</h3>
-          <p>Informasi politik dan pemerintahan.</p>
-        </div>
-      </article>
-
-      <article class="news-card" id="hukum">
-        <div class="news-image">
-          <img src="images/berita-hukum.jpg" alt="Berita hukum">
-        </div>
-        <div class="news-info">
-          <small>HUKUM</small>
-          <h3>Informasi Hukum dan Pelayanan Publik</h3>
-          <p>Kabar hukum dan penegakan aturan.</p>
-        </div>
-      </article>
-       
-      <article class="news-card" id="ekonomi">
-        <div class="news-info">
-        <small>EKONOMI</small>
-        <h3>Informasi Ekonomi Padang Lawas</h3>
-        <p>Berita perkembangan ekonomi dan masyarakat.</p>
-        </div>
-      </article>
-
-<article class="news-card" id="nasional">
-  <div class="news-info">
-    <small>NASIONAL</small>
-    <h3>Informasi Berita Nasional</h3>
-    <p>Berita terkini dari seluruh Indonesia.</p>
-  </div>
-</article>
-
+    <div class="news-grid" id="beritaDinamis">
+      <p>Memuat berita terbaru...</p>
     </div>
   </section>
 
-  <section id="ekonomi" class="about">
+  <section class="about">
     <h2>LENSA PALAS</h2>
     <p>
       LENSA PALAS (LEPAS) hadir sebagai media informasi online
@@ -139,104 +83,126 @@
     </p>
   </section>
 
-  <section id="nasional" class="about">
+  <section class="about">
     <h2>JANGKAUAN PEMBERITAAN</h2>
     <p>Padang Lawas, Tapanuli Selatan, Sumatera Utara dan Nasional.</p>
   </section>
 
 </main>
-<p>
-  <a href="admin.html" style="color:white;">
-    LOGIN ADMIN
-  </a>
-</p>
+
 <footer>
   <h2>LENSA <span>PALAS</span></h2>
   <p>Menyajikan Informasi, Mengungkap Fakta</p>
   <p>© 2026 LENSA PALAS. Hak cipta dilindungi.</p>
+  <p><a href="admin.html" style="color:white;">LOGIN ADMIN</a></p>
 </footer>
 
-<script src="script.js"></script>
-  
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
 <script>
-document.addEventListener("DOMContentLoaded", function() {
+let semuaBerita = [];
+
+async function tampilkanBerita() {
   const tempat = document.getElementById("beritaDinamis");
 
-  const daftar = JSON.parse(
-    localStorage.getItem("beritaLensaPalas") || "[]"
-  );
+  tempat.innerHTML = "<p>Memuat berita...</p>";
 
-  if (!tempat) return;
+  try {
+    const { data, error } = await clientSupabase
+      .from("berita")
+      .select("*")
+      .eq("diterbitkan", true)
+      .order("tanggal", { ascending: false });
 
-  daftar.forEach(function(item) {
-    const kartu = document.createElement("article");
-    kartu.className = "news-card";
+    if (error) throw error;
 
-    if (item.foto) {
-      const gambar = document.createElement("img");
-      gambar.src = item.foto;
-      gambar.alt = item.judul;
-      gambar.style.width = "100%";
-      gambar.style.height = "200px";
-      gambar.style.objectFit = "cover";
-      kartu.appendChild(gambar);
-    }
+    semuaBerita = data || [];
 
-    const info = document.createElement("div");
-    info.className = "news-info";
+    tempat.innerHTML = "";
 
-    const kategori = document.createElement("small");
-    kategori.textContent = item.kategori;
-
-    const judul = document.createElement("h3");
-    judul.textContent = item.judul;
-
-    judul.style.cursor = "pointer";
-
-judul.onclick = function() {
-  const nomor = daftar.indexOf(item);
-  window.location.href = "detail-berita.html?id=" + nomor;
-};
-
-    const penulis = document.createElement("p");
-    penulis.textContent = "Penulis: " + item.penulis;
-
-    const isi = document.createElement("p");
-    isi.textContent = item.isi;
-
-    info.append(kategori, judul, penulis, isi);
-    kartu.appendChild(info);
-    tempat.appendChild(kartu);
-  });
-});
-</script>
-</body>
-</html>
-<script>
-document.querySelectorAll(".nav-links a").forEach(function(menu) {
-  menu.addEventListener("click", function(e) {
-    const tujuan = menu.getAttribute("href");
-
-    if (tujuan === "#") {
-      document.querySelectorAll(".news-card").forEach(function(kartu) {
-        kartu.style.display = "block";
-      });
+    if (semuaBerita.length === 0) {
+      tempat.textContent = "Belum ada berita yang diterbitkan.";
       return;
     }
 
-    const kategori = tujuan.substring(1);
+    semuaBerita.forEach(function(item) {
+      const kartu = document.createElement("article");
+      kartu.className = "news-card";
+      kartu.dataset.kategori = item.kategori.toLowerCase();
 
-    document.querySelectorAll(".news-card").forEach(function(kartu) {
-      const label = kartu.querySelector("small");
-
-      if (label && label.textContent.toLowerCase() === kategori) {
-        kartu.style.display = "block";
-      } else {
-        kartu.style.display = "none";
+      if (item.foto_url) {
+        const gambar = document.createElement("img");
+        gambar.src = item.foto_url;
+        gambar.alt = item.judul;
+        gambar.style.width = "100%";
+        gambar.style.height = "200px";
+        gambar.style.objectFit = "cover";
+        kartu.appendChild(gambar);
       }
+
+      const info = document.createElement("div");
+      info.className = "news-info";
+
+      const kategori = document.createElement("small");
+      kategori.textContent = item.kategori.toUpperCase();
+
+      const judul = document.createElement("h3");
+      judul.textContent = item.judul;
+
+      const penulis = document.createElement("p");
+      penulis.textContent = "Penulis: " + item.penulis;
+
+      const tanggal = document.createElement("p");
+      tanggal.textContent = new Date(item.tanggal)
+        .toLocaleDateString("id-ID");
+
+      const tombol = document.createElement("a");
+      tombol.href = "detail-berita.html?id=" + item.id;
+      tombol.textContent = "BACA SELENGKAPNYA";
+      tombol.className = "read-more";
+
+      info.append(kategori, judul, penulis, tanggal, tombol);
+      kartu.appendChild(info);
+      tempat.appendChild(kartu);
     });
+
+  } catch (error) {
+    tempat.textContent =
+      "Gagal memuat berita: " + error.message;
+  }
+}
+
+function cariBerita() {
+  const kata = document.getElementById("searchInput")
+    .value.toLowerCase();
+
+  document.querySelectorAll("#beritaDinamis .news-card")
+    .forEach(function(kartu) {
+      kartu.style.display =
+        kartu.textContent.toLowerCase().includes(kata)
+        ? "block" : "none";
+    });
+}
+
+document.querySelectorAll(".nav-links a").forEach(function(menu) {
+  menu.addEventListener("click", function(e) {
+    e.preventDefault();
+
+    const kategori = menu.dataset.kategori;
+
+    document.querySelectorAll("#beritaDinamis .news-card")
+      .forEach(function(kartu) {
+        kartu.style.display =
+          kategori === "semua" ||
+          kartu.dataset.kategori === kategori
+          ? "block" : "none";
+      });
   });
 });
+
+tampilkanBerita();
 </script>
+
 </body>
 </html>
