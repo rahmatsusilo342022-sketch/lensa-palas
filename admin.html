@@ -176,11 +176,10 @@
 
         window.location.href = "dashboard.html";
 
-      } catch (error) {
-        pesan.textContent = "Koneksi bermasalah. Periksa internet dan konfigurasi.";
-      } finally {
-        tombol.disabled = false;
-      }
+} catch (error) {
+  pesan.textContent = "Error: " + error.message;
+  console.error(error);
+}
     });
   </script>
 
