@@ -96,5 +96,21 @@ header h1 span { color: #d71920; }
   </section>
   <a href="index.html" class="logout">KEMBALI KE BERANDA</a>
 </main>
+  
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+(async function() {
+  const { data } = await supabase.auth.getUser();
+  const adminId = "06047447-6308-4a2e-918c-6fa6e3e6fed2";
+
+  if (!data.user || data.user.id !== adminId) {
+    window.location.href = "admin.html";
+  }
+})();
+</script>
+</body>
+
 </body>
 </html>
