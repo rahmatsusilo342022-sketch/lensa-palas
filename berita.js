@@ -1,4 +1,3 @@
-
 async function terbitkanBerita() {
   const judul = document.getElementById("judul").value.trim();
   const kategori = document.getElementById("kategori").value;
@@ -6,13 +5,8 @@ async function terbitkanBerita() {
   const isi = document.getElementById("isi").value.trim();
   const fileFoto = document.getElementById("foto").files[0];
 
-  if (!judul || !penulis || !isi) {
-    alert("Judul, penulis, dan isi berita wajib diisi!");
-    return;
-  }
-
-  if (!fileFoto) {
-    alert("Silakan pilih foto berita!");
+  if (!judul || !penulis || !isi || !fileFoto) {
+    alert("Semua kolom dan foto wajib diisi!");
     return;
   }
 
@@ -25,7 +19,7 @@ async function terbitkanBerita() {
   const ekstensi = format[fileFoto.type];
 
   if (!ekstensi) {
-    alert("Format foto harus JPG, PNG, atau WebP. Foto HEIC harus dikonversi dahulu.");
+    alert("Gunakan foto JPG, PNG, atau WebP.");
     return;
   }
 
@@ -36,14 +30,11 @@ async function terbitkanBerita() {
     const { data: userData, error: userError } =
       await clientSupabase.auth.getUser();
 
-    if (userError || !userData.user) {
-      throw new Error("Silakan login sebagai admin terlebih dahulu.");
-    }
-
     const adminId = "9a7e5b26-cca2-4723-86a8-bbaa137649f3";
 
-    if (userData.user.id !== adminId) {
-      throw new Error("Akun ini tidak memiliki izin admin.");
+    if (userError || !userData.user ||
+        userData.user.id !== adminId) {
+      throw new Error("Login admin tidak valid.");
     }
 
     const namaFile = Date.now() + "." + ekstensi;
@@ -64,25 +55,44 @@ async function terbitkanBerita() {
         .from("foto-berita")
         .getPublicUrl(namaFile);
 
-    if (!fotoData || !fotoData.publicUrl) {
-      throw new Error("Alamat foto gagal dibuat.");
+    const fotoUrl = fotoData.publicUrl;
+
+    // Periksa apakah foto dapat diakses
+    const pemeriksaan = await fetch(fotoUrl, {
+      method: "GET",
+      cache: "no-store"
+    });
+
+    if (!pemeriksaan.ok) {
+      throw new Error(
+        "Foto sudah diunggah, tetapi gagal diakses. Status: " +
+        pemeriksaan.status
+      );
+    }
+
+    const tipe = pemeriksaan.headers.get("content-type");
+
+    if (!tipe || !tipe.startsWith("image/")) {
+      throw new Error(
+        "File tersimpan, tetapi tipe yang disajikan bukan gambar: " + tipe
+      );
     }
 
     const { error: beritaError } =
       await clientSupabase
         .from("berita")
         .insert([{
-          judul: judul,
-          kategori: kategori,
-          penulis: penulis,
-          isi: isi,
-          foto_url: fotoData.publicUrl,
+          judul,
+          kategori,
+          penulis,
+          isi,
+          foto_url: fotoUrl,
           diterbitkan: true
         }]);
 
     if (beritaError) throw beritaError;
 
-    alert("Berita berhasil diterbitkan!");
+    alert("Berita berhasil diterbitkan dan foto berhasil diperiksa!");
 
     document.getElementById("judul").value = "";
     document.getElementById("penulis").value = "";
@@ -90,7 +100,7 @@ async function terbitkanBerita() {
     document.getElementById("foto").value = "";
 
   } catch (error) {
-    alert("Gagal menerbitkan berita: " + error.message);
+    alert("Gagal: " + error.message);
   } finally {
     if (tombol) tombol.disabled = false;
   }
